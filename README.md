@@ -59,6 +59,8 @@ content/
 
 詳しい書き方は [docs/content-guide.md](docs/content-guide.md) を見てください。
 
+開発ルール（ブランチ・コミット・コメントの規約）は [AGENTS.md](AGENTS.md) にまとめています。
+
 ## ディレクトリ構成
 
 ```
