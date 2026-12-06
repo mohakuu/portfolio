@@ -1,15 +1,22 @@
-import type {
-  MicroCMSContentId,
-  MicroCMSDate,
-  MicroCMSImage,
-} from "microcms-js-sdk";
-
-// ブログの型定義
-export type Blog = {
+// content/blog/*.md の frontmatter
+export type PostFrontmatter = {
   title: string;
-  description: string;
-  content: string;
-  thumbnail?: MicroCMSImage;
+  description?: string;
+  date: string | Date;
+  updated?: string | Date;
+  tags?: string[];
+  cover?: string;
+  draft?: boolean;
 };
 
-export type Article = Blog & MicroCMSContentId & MicroCMSDate;
+export type Post = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  updated?: string;
+  tags: string[];
+  cover?: string;
+  readingMinutes: number;
+  body: string;
+};

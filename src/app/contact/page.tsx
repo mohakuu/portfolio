@@ -1,52 +1,71 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/common/HeroSection";
-import PageContainer from "@/components/common/PageContainer";
 import PageSection from "@/components/common/PageSection";
+import MarkdownContent from "@/components/markdown/MarkdownContent";
+import { renderMarkdown } from "@/libs/markdown";
+import { getPage } from "@/libs/pages";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "お問い合わせ",
+type ContactFrontmatter = {
+  title: string;
+  description?: string;
+  links?: { label: string; value: string; href: string }[];
 };
 
-export default function ContactPage() {
+export function generateMetadata(): Metadata {
+  const { data } = getPage<ContactFrontmatter>("contact");
+  return {
+    title: "Contact",
+    description: data.description,
+    alternates: { canonical: "/contact" },
+  };
+}
+
+export default async function ContactPage() {
+  const { data, body } = getPage<ContactFrontmatter>("contact");
+  const { html } = await renderMarkdown(body);
+
   return (
-    <PageContainer>
-      <HeroSection title="Contact" description="お問い合わせ" />
+    <>
+      <HeroSection
+        eyebrow="Contact"
+        title={data.title}
+        description={data.description}
+      />
       <PageSection>
-        <div className="space-y-12">
-          <div className="space-y-8">
-            <div>
-              <p className="mb-8 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                Webサイト制作に関するご相談、お見積もりなど、お気軽にお問い合わせください。
-              </p>
-              <div className="space-y-6">
-                <div>
-                  <h3 className="mb-2 text-sm font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                    メール
-                  </h3>
+        <div className="max-w-2xl">
+          <MarkdownContent html={html} />
+          {data.links && data.links.length > 0 && (
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+              {data.links.map((link) => (
+                <li key={link.href}>
                   <a
-                    href="mailto:contact@example.com"
-                    className="text-lg text-gray-900 underline hover:text-gray-700 dark:text-white dark:hover:text-gray-300"
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      link.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="group flex items-center justify-between rounded-2xl border border-zinc-200 p-5 transition-colors hover:border-zinc-900 dark:border-zinc-800 dark:hover:border-white"
                   >
-                    contact@example.com
+                    <span>
+                      <span className="block text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                        {link.label}
+                      </span>
+                      <span className="mt-1 block font-medium text-zinc-900 dark:text-white">
+                        {link.value}
+                      </span>
+                    </span>
+                    <span className="text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-white">
+                      →
+                    </span>
                   </a>
-                </div>
-                <div>
-                  <h3 className="mb-2 text-sm font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                    電話
-                  </h3>
-                  <a
-                    href="tel:03-1234-5678"
-                    className="text-lg text-gray-900 underline hover:text-gray-700 dark:text-white dark:hover:text-gray-300"
-                  >
-                    03-1234-5678
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </PageSection>
-    </PageContainer>
+    </>
   );
 }

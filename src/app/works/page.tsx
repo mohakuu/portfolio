@@ -1,32 +1,26 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/common/HeroSection";
-import PageContainer from "@/components/common/PageContainer";
 import PageSection from "@/components/common/PageSection";
-import PortfolioList from "@/features/portfolio/components/PortfolioList";
+import { getAllWorks } from "@/features/works/api/get-works";
+import WorkList from "@/features/works/components/WorkList";
 
 export const metadata: Metadata = {
   title: "Works",
   description: "これまでに制作したプロジェクトの一覧です。",
+  alternates: { canonical: "/works" },
 };
 
 export default function WorksPage() {
   return (
-    <PageContainer>
+    <>
       <HeroSection
-        title="Works"
-        description={
-          <>
-            つくるものを通して人と人がつながり
-            <br />
-            新しい価値が生まれ、気持ちや想いが届く。
-            <br />
-            そんなお手伝いができればと考えています。
-          </>
-        }
+        eyebrow="Works"
+        title="Selected Works"
+        description="これまでに制作したプロジェクトの一覧です。"
       />
       <PageSection>
-        <PortfolioList />
+        <WorkList works={getAllWorks()} />
       </PageSection>
-    </PageContainer>
+    </>
   );
 }

@@ -1,92 +1,91 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/common/HeroSection";
-import PageContainer from "@/components/common/PageContainer";
 import PageSection from "@/components/common/PageSection";
+import MarkdownContent from "@/components/markdown/MarkdownContent";
+import { renderMarkdown } from "@/libs/markdown";
+import { getPage } from "@/libs/pages";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "自己紹介",
+type AboutFrontmatter = {
+  title: string;
+  description?: string;
+  profile?: { label: string; value: string }[];
+  skills?: { category: string; items: string[] }[];
 };
 
-export default function AboutPage() {
+export function generateMetadata(): Metadata {
+  const { data } = getPage<AboutFrontmatter>("about");
+  return {
+    title: "About",
+    description: data.description,
+    alternates: { canonical: "/about" },
+  };
+}
+
+export default async function AboutPage() {
+  const { data, body } = getPage<AboutFrontmatter>("about");
+  const { html } = await renderMarkdown(body);
+
   return (
-    <PageContainer>
-      <HeroSection title="About" description="自己紹介" />
+    <>
+      <HeroSection
+        eyebrow="About"
+        title={data.title}
+        description={data.description}
+      />
       <PageSection>
-        <div className="space-y-12">
-          <div className="space-y-8">
-            {/* 基本情報 */}
-            <div>
-              <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white">
-                基本情報
-              </h2>
-              <dl className="space-y-3 text-lg text-gray-600 dark:text-gray-400">
-                <div className="flex">
-                  <dt className="w-32 font-medium text-gray-900 dark:text-white">
-                    出身地
-                  </dt>
-                  <dd>山梨県</dd>
-                </div>
-                <div className="flex">
-                  <dt className="w-32 font-medium text-gray-900 dark:text-white">
-                    職種
-                  </dt>
-                  <dd>Webエンジニア</dd>
-                </div>
-                <div className="flex">
-                  <dt className="w-32 font-medium text-gray-900 dark:text-white">
-                    趣味
-                  </dt>
-                  <dd>スキー</dd>
-                </div>
-              </dl>
-            </div>
+        <div className="grid gap-12 lg:grid-cols-[1fr_280px] lg:gap-16">
+          <MarkdownContent html={html} />
 
-            {/* 自己紹介 */}
-            <div>
-              <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white">
-                自己紹介
-              </h2>
-              <div className="space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                <p>
-                  山梨県出身のWebエンジニアです。フロントエンドからバックエンドまで、幅広い技術スタックでWebアプリケーションの開発を行っています。
-                </p>
-                <p>
-                  趣味はスキーで、冬のシーズンには地元の山梨のスキー場で滑ることを楽しんでいます。コードを書くことと、雪山を滑ること、どちらも同じように情熱を持って取り組んでいます。
-                </p>
-                <p>
-                  つくるものを通して人と人がつながり、新しい価値が生まれ、気持ちや想いが届く。そんなお手伝いができればと考えています。
-                </p>
+          <aside className="space-y-10 lg:sticky lg:top-24 lg:self-start">
+            {data.profile && data.profile.length > 0 && (
+              <div className="rounded-2xl border border-zinc-200 p-6 dark:border-zinc-800">
+                <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                  Profile
+                </h2>
+                <dl className="space-y-3 text-sm">
+                  {data.profile.map((item) => (
+                    <div key={item.label} className="flex gap-4">
+                      <dt className="w-16 shrink-0 text-zinc-500 dark:text-zinc-400">
+                        {item.label}
+                      </dt>
+                      <dd className="font-medium text-zinc-900 dark:text-white">
+                        {item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </div>
+            )}
 
-            {/* スキル */}
-            <div>
-              <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white">
-                技術スタック
-              </h2>
-              <div className="flex flex-wrap gap-3">
-                {[
-                  "Next.js",
-                  "React",
-                  "TypeScript",
-                  "Node.js",
-                  "Tailwind CSS",
-                  "PostgreSQL",
-                  "Git",
-                ].map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
+            {data.skills && data.skills.length > 0 && (
+              <div className="rounded-2xl border border-zinc-200 p-6 dark:border-zinc-800">
+                <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                  Skills
+                </h2>
+                <div className="space-y-5">
+                  {data.skills.map((group) => (
+                    <div key={group.category}>
+                      <h3 className="mb-2 text-sm font-medium text-zinc-900 dark:text-white">
+                        {group.category}
+                      </h3>
+                      <ul className="flex flex-wrap gap-1.5">
+                        {group.items.map((skill) => (
+                          <li
+                            key={skill}
+                            className="rounded-full bg-zinc-100 px-2.5 py-1 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                          >
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
+            )}
+          </aside>
         </div>
       </PageSection>
-    </PageContainer>
+    </>
   );
 }

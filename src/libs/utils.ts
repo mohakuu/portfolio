@@ -1,28 +1,8 @@
-import { load } from "cheerio";
 import { formatInTimeZone } from "date-fns-tz";
-import hljs from "highlight.js";
 
-export const formatDate = (date: string) => {
-  return formatInTimeZone(new Date(date), "Asia/Tokyo", "d MMMM, yyyy");
-};
+export const formatDate = (date: string) =>
+  formatInTimeZone(new Date(date), "Asia/Tokyo", "yyyy.MM.dd");
 
-export const formatRichText = (richText: string) => {
-  const $ = load(richText);
-  const highlight = (text: string, lang?: string) => {
-    if (!lang) return hljs.highlightAuto(text);
-    try {
-      return hljs.highlight(text, {
-        language: lang?.replace(/^language-/, "") || "",
-      });
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (_error) {
-      return hljs.highlightAuto(text);
-    }
-  };
-  $("pre code").each((_, elm) => {
-    const lang = $(elm).attr("class");
-    const res = highlight($(elm).text(), lang);
-    $(elm).html(res.value);
-  });
-  return $.html();
-};
+/** 日本語の文章を 1 分 500 文字として読了時間を計算する */
+export const readingMinutes = (text: string) =>
+  Math.max(1, Math.round(text.replace(/\s+/g, "").length / 500));

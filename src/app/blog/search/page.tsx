@@ -1,45 +1,45 @@
-import { Metadata } from "next";
-import PageContainer from "@/components/common/PageContainer";
+import type { Metadata } from "next";
+import HeroSection from "@/components/common/HeroSection";
 import PageSection from "@/components/common/PageSection";
-import SearchFieldWithSuspense from "@/components/common/SearchFieldWithSuspense";
-import ArticleList from "@/features/blog/components/ArticleList";
+import SearchField from "@/components/common/SearchField";
+import { searchPosts } from "@/features/blog/api/get-posts";
+import PostList from "@/features/blog/components/PostList";
 
 type Props = {
-  searchParams: Promise<{
-    q?: string;
-  }>;
+  searchParams: Promise<{ q?: string }>;
 };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const searchParams = await props.searchParams;
+  const q = (await props.searchParams).q?.trim() ?? "";
   return {
-    title: "「" + searchParams.q + "」の検索結果",
-    openGraph: {
-      title: "「" + searchParams.q + "」の検索結果",
-    },
-    alternates: {
-      canonical: `/blog/search?q=${searchParams.q}`,
-    },
+    title: q ? `「${q}」の検索結果` : "検索",
+    robots: { index: false },
   };
 }
 
-export default async function Page(props: Props) {
-  const searchParams = await props.searchParams;
+export default async function SearchPage(props: Props) {
+  const q = (await props.searchParams).q?.trim() ?? "";
+  const posts = q ? searchPosts(q) : [];
 
   return (
-    <PageContainer>
-      <PageSection className="py-8">
-        <div className="mb-8">
-          <SearchFieldWithSuspense />
+    <>
+      <HeroSection
+        eyebrow="Search"
+        title={q ? `「${q}」の検索結果` : "記事を検索"}
+        description={q ? `${posts.length} 件見つかりました` : undefined}
+      >
+        <div className="max-w-md">
+          <SearchField defaultValue={q} />
         </div>
-        <ArticleList
-          queries={{
-            q: searchParams.q,
-          }}
-          basePath="/blog/search"
-          q={searchParams.q}
-        />
+      </HeroSection>
+      <PageSection>
+        {q && (
+          <PostList
+            posts={posts}
+            emptyMessage="該当する記事が見つかりませんでした。"
+          />
+        )}
       </PageSection>
-    </PageContainer>
+    </>
   );
 }
