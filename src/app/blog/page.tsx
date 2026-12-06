@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
-import HeroSection from "@/components/common/HeroSection";
-import PageContainer from "@/components/common/PageContainer";
-import SearchFieldWithSuspense from "@/components/common/SearchFieldWithSuspense";
-import ArticleList from "@/features/blog/components/ArticleList";
+import BlogIndex from "@/features/blog/components/BlogIndex";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "ブログ記事一覧",
+  description: "開発のメモや学んだことを書いています。",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
-  return (
-    <PageContainer>
-      <HeroSection title="Blog" description="ブログ記事一覧">
-        <div className="mb-8">
-          <SearchFieldWithSuspense />
-        </div>
-        <ArticleList basePath="/blog" />
-      </HeroSection>
-    </PageContainer>
-  );
+  return <BlogIndex page={1} />;
 }

@@ -1,8 +1,11 @@
+import { Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import { site } from "@/libs/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,21 +17,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const notoSansJp = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.BASE_URL || "http://localhost:3000"),
   title: {
-    template: "%s | Portfolio",
-    default: "Portfolio",
+    template: `%s | ${site.name}`,
+    default: site.title,
   },
-  description:
-    "山梨出身のWebエンジニアのポートフォリオサイト。フロントエンドからバックエンドまで、幅広い技術スタックでWebアプリケーションの開発を行っています。",
+  description: site.description,
   openGraph: {
     title: {
-      template: "%s | Portfolio",
-      default: "Portfolio",
+      template: `%s | ${site.name}`,
+      default: site.title,
     },
-    description:
-      "山梨出身のWebエンジニアのポートフォリオサイト。フロントエンドからバックエンドまで、幅広い技術スタックでWebアプリケーションの開発を行っています。",
+    description: site.description,
+    siteName: site.name,
+    locale: "ja_JP",
+    type: "website",
   },
   alternates: {
     canonical: "/",
@@ -43,12 +54,10 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${notoSansJp.variable} flex min-h-screen flex-col font-sans antialiased`}
       >
         <Header />
-        <main className="min-h-screen bg-white dark:bg-gray-900">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

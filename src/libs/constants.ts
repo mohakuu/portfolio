@@ -1,11 +1,9 @@
-// 1ページの表示件数
-export const LIMIT = 1;
+// ブログ一覧の 1 ページあたりの表示件数
+export const LIMIT = 6;
 
 // メッセージ定数
 export const MESSAGES = {
-  EMPTY_PORTFOLIO: "ポートフォリオがありません。",
+  EMPTY_WORKS: "制作実績はまだありません。",
   EMPTY_ARTICLES: "記事がありません。",
-  VIEW_DEMO: "デモを見る →",
-  VIEW_GITHUB: "GitHub →",
-  VIEW_ALL: "すべて見る →",
+  VIEW_ALL: "すべて見る",
 } as const;

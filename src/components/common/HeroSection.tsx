@@ -1,11 +1,14 @@
 type Props = {
+  eyebrow?: string;
   title: string;
-  description?: string | React.ReactNode;
+  description?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;
 };
 
+/** 各ページ上部の見出しエリア */
 export default function HeroSection({
+  eyebrow,
   title,
   description,
   className = "",
@@ -13,19 +16,22 @@ export default function HeroSection({
 }: Props) {
   return (
     <section
-      className={`border-b border-gray-200 dark:border-gray-800 ${className}`}
+      className={`mx-auto max-w-5xl px-5 pt-16 pb-10 sm:px-8 sm:pt-24 ${className}`}
     >
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
-          {title}
-        </h1>
-        {description && (
-          <p className="mb-8 text-lg leading-relaxed text-gray-600 dark:text-gray-400 sm:text-xl">
-            {description}
-          </p>
-        )}
-        {children}
-      </div>
+      {eyebrow && (
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-400">
+          {eyebrow}
+        </p>
+      )}
+      <h1 className="text-4xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-5xl dark:text-white">
+        {title}
+      </h1>
+      {description && (
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+          {description}
+        </p>
+      )}
+      {children && <div className="mt-8">{children}</div>}
     </section>
   );
 }

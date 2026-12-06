@@ -1,34 +1,30 @@
-"use client";
+type Props = {
+  defaultValue?: string;
+};
 
-import { useSearchParams } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
-
-export default function SearchField() {
-  const [composing, setComposition] = useState(false);
-  const startComposition = () => setComposition(true);
-  const endComposition = () => setComposition(false);
-  const _onEnter: React.KeyboardEventHandler<HTMLInputElement> = useCallback(
-    (e) => {
-      if (e.code === "Enter" && !composing) {
-        location.href = `/blog/search?q=${inputRef.current?.value}`;
-      }
-    },
-    [composing],
-  );
-  const inputRef = useRef<HTMLInputElement>(null);
-  const searchParams = useSearchParams();
-  const defaultQuery = searchParams.get("q") || "";
+/** ブログ検索フォーム（JavaScript なしで動く通常のフォーム） */
+export default function SearchField({ defaultValue = "" }: Props) {
   return (
-    <input
-      type="search"
-      name="q"
-      ref={inputRef}
-      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
-      placeholder="Search..."
-      onKeyDown={_onEnter}
-      onCompositionStart={startComposition}
-      onCompositionEnd={endComposition}
-      defaultValue={defaultQuery}
-    />
+    <form action="/blog/search" method="get" role="search" className="relative">
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-zinc-400"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        viewBox="0 0 24 24"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path strokeLinecap="round" d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        type="search"
+        name="q"
+        defaultValue={defaultValue}
+        placeholder="記事を検索"
+        aria-label="記事を検索"
+        className="w-full rounded-full border border-zinc-200 bg-white py-2.5 pr-4 pl-11 text-sm text-zinc-900 placeholder-zinc-400 transition-shadow focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/15 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
+      />
+    </form>
   );
 }

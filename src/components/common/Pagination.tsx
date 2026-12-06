@@ -1,43 +1,43 @@
 import Link from "next/link";
-import { LIMIT } from "@/libs/constants";
 
 type Props = {
-  totalCount: number;
+  totalPages: number;
   current?: number;
-  basePath?: string;
-  q?: string;
+  /** n ページ目の URL を返す */
+  hrefFor: (page: number) => string;
 };
 
 export default function Pagination({
-  totalCount,
+  totalPages,
   current = 1,
-  basePath = "",
-  q,
+  hrefFor,
 }: Props) {
-  const pages = Array.from({ length: Math.ceil(totalCount / LIMIT) }).map(
-    (_, i) => i + 1,
-  );
-  if (pages.length <= 1) {
-    return null;
-  }
+  if (totalPages <= 1) return null;
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+
   return (
-    <ul className="flex justify-center gap-2 py-8">
-      {pages.map((p) => (
-        <li key={p}>
-          {current !== p ? (
-            <Link
-              href={`${basePath}/p/${p}` + (q ? `?q=${q}` : "")}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-            >
-              {p}
-            </Link>
-          ) : (
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white dark:bg-blue-500">
-              {p}
-            </span>
-          )}
-        </li>
-      ))}
-    </ul>
+    <nav aria-label="ページ送り" className="mt-12 flex justify-center">
+      <ul className="flex items-center gap-1.5">
+        {pages.map((p) => (
+          <li key={p}>
+            {p === current ? (
+              <span
+                aria-current="page"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text-sm font-medium text-white dark:bg-white dark:text-zinc-900"
+              >
+                {p}
+              </span>
+            ) : (
+              <Link
+                href={hrefFor(p)}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-sm text-zinc-600 transition-colors hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              >
+                {p}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

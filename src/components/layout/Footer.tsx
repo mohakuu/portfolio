@@ -1,30 +1,36 @@
+import Link from "next/link";
+
+import { site } from "@/libs/site";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            © Portfolio All rights reserved.
-          </p>
-          <nav className="flex space-x-6">
+    <footer className="mt-24 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-5 py-10 sm:flex-row sm:px-8">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          © {new Date().getFullYear()} {site.name}
+        </p>
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {site.nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
+          {site.social.map((item) => (
             <a
-              href="https://instagram.com"
+              key={item.href}
+              href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+              className="text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
             >
-              Instagram
+              {item.label} ↗
             </a>
-            <a
-              href="https://facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-            >
-              Facebook
-            </a>
-          </nav>
-        </div>
+          ))}
+        </nav>
       </div>
     </footer>
   );
