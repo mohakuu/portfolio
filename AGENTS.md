@@ -22,6 +22,8 @@ FujiDlab の Git 運用規約・コミット規約・アノテーションコメ
 
 変更を出す前に `pnpm lint`・`pnpm exec tsc --noEmit`・`pnpm build` がすべて通ることを確認する。自動テストはまだない。
 
+PR と `main` への push では GitHub Actions（`.github/workflows/ci.yml`）が `pnpm install --frozen-lockfile`・lint・型チェック・ビルドを実行する。Renovate の自動マージはこの CI が成功した PR に限られる。依存関係を変えたら `pnpm-lock.yaml` も必ずコミットする。
+
 ## ディレクトリと責務
 
 | 場所 | 内容 |

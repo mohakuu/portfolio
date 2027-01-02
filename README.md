@@ -32,6 +32,8 @@ pnpm dev
 | `pnpm lint` | Biome でチェック |
 | `pnpm format` | Biome で整形 |
 
+PR と `main` への push では、GitHub Actions（`.github/workflows/ci.yml`）がインストール（`--frozen-lockfile`）・lint・型チェック・ビルドを自動で実行します。
+
 ### 環境変数（任意）
 
 | 変数 | 内容 |
